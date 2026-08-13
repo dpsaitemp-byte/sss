@@ -1,0 +1,2778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopNova - Shopping Platform</title>
+
+<style>
+:root{
+    --primary:#2563eb;
+    --secondary:#7c3aed;
+    --header:#111827;
+    --background:#f3f4f6;
+    --card:#ffffff;
+    --text:#111827;
+    --muted:#6b7280;
+    --success:#16a34a;
+    --danger:#dc2626;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:var(--background);
+    color:var(--text);
+}
+
+header{
+    background:var(--header);
+    color:white;
+    min-height:70px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:12px 5%;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-size:27px;
+    font-weight:800;
+    color:var(--primary);
+    white-space:nowrap;
+}
+
+.search{
+    flex:1;
+}
+
+.search input{
+    width:100%;
+    padding:12px 18px;
+    border:0;
+    border-radius:25px;
+    outline:none;
+    font-size:15px;
+}
+
+.nav{
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+}
+
+.nav button{
+    background:transparent;
+    color:white;
+    border:1px solid #ffffff44;
+    padding:9px 12px;
+    border-radius:7px;
+    cursor:pointer;
+}
+
+.nav button:hover{
+    background:var(--primary);
+}
+
+main{
+    width:90%;
+    max-width:1400px;
+    margin:auto;
+    padding:30px 0;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+.hero{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:white;
+    padding:60px 45px;
+    border-radius:20px;
+    margin-bottom:35px;
+}
+
+.hero h1{
+    font-size:46px;
+    margin-bottom:12px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+button{
+    cursor:pointer;
+}
+
+.btn{
+    border:0;
+    border-radius:8px;
+    padding:11px 16px;
+    font-weight:bold;
+}
+
+.primary{
+    background:var(--primary);
+    color:white;
+}
+
+.secondary{
+    background:#e5e7eb;
+    color:#111827;
+}
+
+.success{
+    background:var(--success);
+    color:white;
+}
+
+.danger{
+    background:var(--danger);
+    color:white;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:20px;
+}
+
+.product{
+    background:var(--card);
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 4px 15px #00000012;
+}
+
+.product-image{
+    height:210px;
+    background:#eef2ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:80px;
+}
+
+.product-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.product-info{
+    padding:18px;
+}
+
+.product-info h3{
+    margin-bottom:7px;
+}
+
+.rating{
+    color:#f59e0b;
+    margin:8px 0;
+}
+
+.price{
+    color:var(--primary);
+    font-size:22px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.actions{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:14px;
+}
+
+.form-box{
+    width:100%;
+    max-width:600px;
+    margin:20px auto;
+    background:var(--card);
+    padding:30px;
+    border-radius:16px;
+    box-shadow:0 4px 18px #00000012;
+}
+
+.form-group{
+    margin-bottom:16px;
+}
+
+.form-group label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:7px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+    width:100%;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    outline:none;
+    background:var(--card);
+    color:var(--text);
+}
+
+.auth-choice{
+    max-width:900px;
+    margin:30px auto;
+    text-align:center;
+}
+
+.auth-cards{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+    margin-top:30px;
+}
+
+.auth-card{
+    background:var(--card);
+    padding:35px;
+    border-radius:18px;
+    box-shadow:0 4px 18px #00000012;
+}
+
+.auth-icon{
+    font-size:60px;
+    margin-bottom:15px;
+}
+
+.auth-card p{
+    color:var(--muted);
+    margin:15px 0 25px;
+    line-height:1.6;
+}
+
+.switch{
+    text-align:center;
+    margin-top:15px;
+}
+
+.link{
+    color:var(--primary);
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.product-detail{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:35px;
+    background:var(--card);
+    padding:30px;
+    border-radius:18px;
+}
+
+.detail-image{
+    min-height:420px;
+    background:#eef2ff;
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:150px;
+    overflow:hidden;
+}
+
+.detail-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.detail-info{
+    padding:20px 0;
+}
+
+.detail-info h1{
+    font-size:38px;
+}
+
+.detail-info p{
+    line-height:1.7;
+    color:var(--muted);
+    margin:18px 0;
+}
+
+.cart-item,
+.order-card,
+.stat,
+.theme-panel{
+    background:var(--card);
+    border-radius:13px;
+    padding:20px;
+    margin-bottom:15px;
+    box-shadow:0 3px 12px #00000010;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+
+.cart-total{
+    background:var(--card);
+    padding:25px;
+    border-radius:13px;
+    text-align:right;
+}
+
+.empty{
+    background:var(--card);
+    padding:60px 20px;
+    text-align:center;
+    border-radius:15px;
+}
+
+.seller-layout{
+    display:grid;
+    grid-template-columns:230px 1fr;
+    gap:20px;
+}
+
+.seller-sidebar{
+    background:var(--header);
+    color:white;
+    padding:20px;
+    border-radius:14px;
+    height:max-content;
+}
+
+.seller-sidebar button{
+    display:block;
+    width:100%;
+    border:0;
+    background:transparent;
+    color:white;
+    text-align:left;
+    padding:12px;
+    margin:5px 0;
+    border-radius:7px;
+}
+
+.seller-sidebar button:hover{
+    background:var(--primary);
+}
+
+.seller-section{
+    display:none;
+}
+
+.seller-section.active{
+    display:block;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.seller-table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--card);
+}
+
+.seller-table th,
+.seller-table td{
+    padding:13px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
+}
+
+.seller-table th{
+    background:var(--primary);
+    color:white;
+}
+
+.theme-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin:20px 0;
+}
+
+.theme-btn{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    border:3px solid white;
+    box-shadow:0 0 0 1px #777;
+}
+
+.custom-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+    margin:20px 0;
+}
+
+.color-box{
+    background:var(--background);
+    padding:15px;
+    border-radius:10px;
+}
+
+.color-box label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+.color-box input{
+    width:100%;
+    height:45px;
+    border:0;
+}
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:#000000aa;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:500;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    width:90%;
+    max-width:550px;
+    background:var(--card);
+    padding:30px;
+    border-radius:15px;
+}
+
+.close{
+    float:right;
+    border:0;
+    background:none;
+    font-size:28px;
+}
+
+footer{
+    margin-top:50px;
+    background:var(--header);
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+@media(max-width:800px){
+
+    header{
+        flex-wrap:wrap;
+    }
+
+    .search{
+        flex-basis:100%;
+        order:3;
+    }
+
+    .auth-cards,
+    .product-detail,
+    .seller-layout{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .cart-item{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">ShopNova</div>
+
+    <div class="search">
+        <input
+            id="searchInput"
+            placeholder="Search products..."
+            oninput="searchProducts()"
+        >
+    </div>
+
+    <div class="nav">
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('theme')">🎨 Theme</button>
+        <button onclick="showPage('orders')">📦 Orders</button>
+        <button onclick="showPage('cart')">
+            🛒 <span id="cartCount">0</span>
+        </button>
+        <button id="accountButton" onclick="showPage('account')">
+            Login
+        </button>
+    </div>
+
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+        <h1>ShopNova</h1>
+        <p>Your modern online shopping marketplace.</p>
+        <br>
+        <button class="btn primary"
+            onclick="document.getElementById('productGrid').scrollIntoView()">
+            Start Shopping
+        </button>
+    </div>
+
+    <h2>Featured Products</h2>
+    <br>
+
+    <div id="productGrid" class="products"></div>
+
+</section>
+
+
+<!-- ACCOUNT TYPE -->
+
+<section id="account" class="page">
+
+    <div class="auth-choice">
+
+        <h1>Welcome to ShopNova</h1>
+        <p>Choose how you want to use ShopNova.</p>
+
+        <div class="auth-cards">
+
+            <div class="auth-card">
+
+                <div class="auth-icon">🛒</div>
+
+                <h2>Buyer</h2>
+
+                <p>
+                    Browse products, add items to your cart,
+                    order with Cash on Delivery and track your orders.
+                </p>
+
+                <button class="btn primary"
+                    onclick="showPage('buyerLogin')">
+                    Buyer Login
+                </button>
+
+                <br><br>
+
+                <button class="btn secondary"
+                    onclick="showPage('buyerSignup')">
+                    Create Buyer Account
+                </button>
+
+            </div>
+
+
+            <div class="auth-card">
+
+                <div class="auth-icon">🏪</div>
+
+                <h2>Seller</h2>
+
+                <p>
+                    Create your seller account, list products,
+                    manage stock and view customer orders.
+                </p>
+
+                <button class="btn primary"
+                    onclick="showPage('sellerLogin')">
+                    Seller Login
+                </button>
+
+                <br><br>
+
+                <button class="btn secondary"
+                    onclick="showPage('sellerSignup')">
+                    Create Seller Account
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BUYER LOGIN -->
+
+<section id="buyerLogin" class="page">
+
+<div class="form-box">
+
+<h2>🛒 Buyer Login</h2>
+<br>
+
+<div class="form-group">
+<label>Email</label>
+<input id="loginBuyerEmail" type="email">
+</div>
+
+<div class="form-group">
+<label>Password</label>
+<input id="loginBuyerPassword" type="password">
+</div>
+
+<button class="btn primary" onclick="buyerLogin()">
+Login
+</button>
+
+<div class="switch">
+Don't have an account?
+<span class="link" onclick="showPage('buyerSignup')">
+Sign Up
+</span>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- BUYER SIGNUP -->
+
+<section id="buyerSignup" class="page">
+
+<div class="form-box">
+
+<h2>Create Buyer Account</h2>
+<br>
+
+<div class="form-group">
+<label>Name</label>
+<input id="buyerName">
+</div>
+
+<div class="form-group">
+<label>Email</label>
+<input id="buyerEmail" type="email">
+</div>
+
+<div class="form-group">
+<label>Password</label>
+<input id="buyerPassword" type="password">
+</div>
+
+<div class="form-group">
+<label>Confirm Password</label>
+<input id="buyerPassword2" type="password">
+</div>
+
+<button class="btn primary" onclick="createBuyer()">
+Create Account
+</button>
+
+</div>
+
+</section>
+
+
+<!-- SELLER LOGIN -->
+
+<section id="sellerLogin" class="page">
+
+<div class="form-box">
+
+<h2>🏪 Seller Login</h2>
+<br>
+
+<div class="form-group">
+<label>Email</label>
+<input id="loginSellerEmail" type="email">
+</div>
+
+<div class="form-group">
+<label>Password</label>
+<input id="loginSellerPassword" type="password">
+</div>
+
+<button class="btn primary" onclick="sellerLogin()">
+Login as Seller
+</button>
+
+<div class="switch">
+New seller?
+<span class="link" onclick="showPage('sellerSignup')">
+Create Account
+</span>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SELLER SIGNUP -->
+
+<section id="sellerSignup" class="page">
+
+<div class="form-box">
+
+<h2>🏪 Create Seller Account</h2>
+<br>
+
+<div class="form-group">
+<label>Business / Seller Name</label>
+<input id="sellerName">
+</div>
+
+<div class="form-group">
+<label>Email</label>
+<input id="sellerEmail" type="email">
+</div>
+
+<div class="form-group">
+<label>Seller Number / GSTIN</label>
+<input
+    id="sellerNumber"
+    maxlength="15"
+    placeholder="Enter any 15 characters"
+>
+<small>
+Any combination of exactly 15 characters is accepted.
+</small>
+</div>
+
+<div class="form-group">
+<label>Password</label>
+<input id="sellerPassword" type="password">
+</div>
+
+<div class="form-group">
+<label>Confirm Password</label>
+<input id="sellerPassword2" type="password">
+</div>
+
+<button class="btn primary" onclick="createSeller()">
+Create Seller Account
+</button>
+
+</div>
+
+</section>
+
+
+<!-- PRODUCT PAGE -->
+
+<section id="productPage" class="page">
+
+<button class="btn secondary" onclick="showPage('home')">
+← Back
+</button>
+
+<br><br>
+
+<div class="product-detail">
+
+    <div id="detailImage" class="detail-image"></div>
+
+    <div class="detail-info">
+
+        <h1 id="detailName"></h1>
+
+        <div id="detailRating" class="rating"></div>
+
+        <div id="detailPrice" class="price"></div>
+
+        <p id="detailDescription"></p>
+
+        <h3>Product Information</h3>
+
+        <p id="detailFeatures"></p>
+
+        <p>
+            <b>Available Stock:</b>
+            <span id="detailStock"></span>
+        </p>
+
+        <button class="btn secondary"
+            onclick="addCurrentToCart()">
+            Add to Cart
+        </button>
+
+        <button class="btn primary"
+            onclick="buyCurrent()">
+            Buy Now
+        </button>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- CART -->
+
+<section id="cart" class="page">
+
+<h1>🛒 Shopping Cart</h1>
+<br>
+
+<div id="cartItems"></div>
+
+<div id="cartTotal"></div>
+
+</section>
+
+
+<!-- CHECKOUT -->
+
+<section id="checkout" class="page">
+
+<div class="form-box">
+
+<h2>Cash on Delivery Checkout</h2>
+<br>
+
+<div class="form-group">
+<label>Full Name</label>
+<input id="customerName">
+</div>
+
+<div class="form-group">
+<label>Phone Number</label>
+<input id="customerPhone">
+</div>
+
+<div class="form-group">
+<label>Delivery Address</label>
+<textarea id="customerAddress" rows="5"></textarea>
+</div>
+
+<div class="form-group">
+<label>Payment Method</label>
+
+<select id="paymentMethod">
+<option>Cash on Delivery</option>
+</select>
+
+</div>
+
+<button class="btn primary" onclick="placeOrder()">
+Place Order
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ORDERS -->
+
+<section id="orders" class="page">
+
+<h1>📦 My Orders</h1>
+<br>
+
+<div id="ordersList"></div>
+
+</section>
+
+
+<!-- THEME -->
+
+<section id="theme" class="page">
+
+<h1>🎨 Customize ShopNova</h1>
+<br>
+
+<div class="theme-panel">
+
+<h2>Preset Themes</h2>
+
+<div class="theme-grid">
+
+<button class="theme-btn"
+style="background:#2563eb"
+onclick="applyTheme('#2563eb','#7c3aed','#111827','#f3f4f6')">
+</button>
+
+<button class="theme-btn"
+style="background:#16a34a"
+onclick="applyTheme('#16a34a','#0f766e','#052e16','#f0fdf4')">
+</button>
+
+<button class="theme-btn"
+style="background:#dc2626"
+onclick="applyTheme('#dc2626','#ea580c','#450a0a','#fef2f2')">
+</button>
+
+<button class="theme-btn"
+style="background:#db2777"
+onclick="applyTheme('#db2777','#9333ea','#500724','#fdf2f8')">
+</button>
+
+<button class="theme-btn"
+style="background:#0891b2"
+onclick="applyTheme('#0891b2','#2563eb','#083344','#ecfeff')">
+</button>
+
+<button class="theme-btn"
+style="background:#111827"
+onclick="applyTheme('#111827','#374151','#000000','#f3f4f6')">
+</button>
+
+</div>
+
+<h2>Custom Colors</h2>
+
+<div class="custom-grid">
+
+<div class="color-box">
+<label>Primary</label>
+<input type="color" id="colorPrimary"
+oninput="customColors()">
+</div>
+
+<div class="color-box">
+<label>Secondary</label>
+<input type="color" id="colorSecondary"
+oninput="customColors()">
+</div>
+
+<div class="color-box">
+<label>Header</label>
+<input type="color" id="colorHeader"
+oninput="customColors()">
+</div>
+
+<div class="color-box">
+<label>Background</label>
+<input type="color" id="colorBackground"
+oninput="customColors()">
+</div>
+
+<div class="color-box">
+<label>Cards</label>
+<input type="color" id="colorCard"
+oninput="customColors()">
+</div>
+
+<div class="color-box">
+<label>Text</label>
+<input type="color" id="colorText"
+oninput="customColors()">
+</div>
+
+</div>
+
+<button class="btn secondary" onclick="resetTheme()">
+Reset Colors
+</button>
+
+</div>
+
+</section>
+
+
+<!-- SELLER DASHBOARD -->
+
+<section id="sellerDashboard" class="page">
+
+<div class="seller-layout">
+
+<aside class="seller-sidebar">
+
+<h2>🏪 Seller</h2>
+<br>
+
+<button onclick="sellerSection('dashboard')">
+📊 Dashboard
+</button>
+
+<button onclick="sellerSection('addProduct')">
+➕ Add Product
+</button>
+
+<button onclick="sellerSection('manageProducts')">
+📦 Manage Products
+</button>
+
+<button onclick="sellerSection('sellerOrders')">
+📋 Customer Orders
+</button>
+
+<button onclick="sellerSection('sellerAccount')">
+👤 Account
+</button>
+
+<button onclick="sellerLogout()">
+🚪 Logout
+</button>
+
+</aside>
+
+
+<div>
+
+<!-- DASHBOARD -->
+
+<div id="dashboard" class="seller-section active">
+
+<h1>Seller Dashboard</h1>
+<br>
+
+<div class="stats">
+
+<div class="stat">
+<p>Total Products</p>
+<h2 id="totalProducts">0</h2>
+</div>
+
+<div class="stat">
+<p>Total Orders</p>
+<h2 id="totalOrders">0</h2>
+</div>
+
+<div class="stat">
+<p>Total Stock</p>
+<h2 id="totalStock">0</h2>
+</div>
+
+<div class="stat">
+<p>Total Sales</p>
+<h2 id="totalSales">₹0</h2>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ADD PRODUCT -->
+
+<div id="addProduct" class="seller-section">
+
+<div class="form-box">
+
+<h2>➕ Add New Product</h2>
+<br>
+
+<div class="form-group">
+<label>Product Name</label>
+<input id="newProductName">
+</div>
+
+<div class="form-group">
+<label>Price ₹</label>
+<input id="newProductPrice" type="number">
+</div>
+
+<div class="form-group">
+<label>Category</label>
+
+<select id="newProductCategory">
+
+<option>Electronics</option>
+<option>Gaming</option>
+<option>Football</option>
+<option>Fashion</option>
+<option>Accessories</option>
+<option>Home</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+<label>Product Image URL</label>
+<input id="newProductImage"
+placeholder="https://...">
+</div>
+
+<div class="form-group">
+<label>Product Emoji</label>
+<input id="newProductEmoji"
+placeholder="📦">
+</div>
+
+<div class="form-group">
+<label>Description</label>
+<textarea id="newProductDescription"></textarea>
+</div>
+
+<div class="form-group">
+<label>Stock Quantity</label>
+<input id="newProductStock" type="number">
+</div>
+
+<button class="btn primary"
+onclick="addSellerProduct()">
+Add Product
+</button>
+
+</div>
+
+</div>
+
+
+<!-- MANAGE PRODUCTS -->
+
+<div id="manageProducts" class="seller-section">
+
+<h1>📦 Manage Products</h1>
+<br>
+
+<div id="sellerProducts"></div>
+
+</div>
+
+
+<!-- SELLER ORDERS -->
+
+<div id="sellerOrders" class="seller-section">
+
+<h1>📋 Customer Orders</h1>
+<br>
+
+<div id="sellerOrdersList"></div>
+
+</div>
+
+
+<!-- SELLER ACCOUNT -->
+
+<div id="sellerAccount" class="seller-section">
+
+<div class="form-box">
+
+<h2>Seller Account</h2>
+<br>
+
+<div id="sellerAccountData"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- ORDER SUCCESS -->
+
+<div id="orderModal" class="modal">
+
+<div class="modal-box">
+
+<button class="close"
+onclick="closeOrderModal()">×</button>
+
+<h1>✅ Order Placed!</h1>
+
+<br>
+
+<p>Your Cash on Delivery order has been successfully created.</p>
+
+<br>
+
+<p>Your Order ID:</p>
+
+<h2 id="generatedOrderId"></h2>
+
+<br>
+
+<button class="btn primary"
+onclick="closeOrderModal();showPage('orders')">
+View Order
+</button>
+
+</div>
+
+</div>
+
+
+<footer>
+© 2026 ShopNova — Online Shopping Marketplace
+</footer>
+
+
+<script>
+
+/* =====================================================
+   DATA
+===================================================== */
+
+const defaultProducts = [
+
+{
+id:1,
+name:"Nova Headphones",
+price:2499,
+category:"Electronics",
+emoji:"🎧",
+stock:25,
+rating:"★★★★★",
+description:"Wireless headphones with clear sound and comfortable ear cushions.",
+features:["Bluetooth","Built-in microphone","Long battery"]
+},
+
+{
+id:2,
+name:"Smart Watch Pro",
+price:3999,
+category:"Electronics",
+emoji:"⌚",
+stock:18,
+rating:"★★★★☆",
+description:"Modern smartwatch for notifications and fitness tracking.",
+features:["Fitness tracking","Notifications","Water resistant"]
+},
+
+{
+id:3,
+name:"Gaming Mouse",
+price:1299,
+category:"Gaming",
+emoji:"🖱️",
+stock:40,
+rating:"★★★★★",
+description:"High precision gaming mouse.",
+features:["RGB","Precision sensor","Programmable buttons"]
+},
+
+{
+id:4,
+name:"Mechanical Keyboard",
+price:2999,
+category:"Gaming",
+emoji:"⌨️",
+stock:22,
+rating:"★★★★★",
+description:"Mechanical keyboard designed for gaming and productivity.",
+features:["Mechanical switches","RGB","USB"]
+},
+
+{
+id:5,
+name:"Bluetooth Speaker",
+price:1799,
+category:"Electronics",
+emoji:"🔊",
+stock:30,
+rating:"★★★★☆",
+description:"Portable wireless speaker.",
+features:["Bluetooth","Portable","Rechargeable"]
+},
+
+{
+id:6,
+name:"4K Monitor",
+price:14999,
+category:"Electronics",
+emoji:"🖥️",
+stock:12,
+rating:"★★★★★",
+description:"Ultra HD monitor for gaming and work.",
+features:["4K display","HDMI","High resolution"]
+},
+
+{
+id:7,
+name:"Power Bank",
+price:2199,
+category:"Accessories",
+emoji:"🔋",
+stock:35,
+rating:"★★★★☆",
+description:"Fast charging portable power bank.",
+features:["USB-C","Fast charging","Large capacity"]
+},
+
+{
+id:8,
+name:"Laptop Backpack",
+price:1599,
+category:"Accessories",
+emoji:"🎒",
+stock:28,
+rating:"★★★★★",
+description:"Durable backpack with laptop protection.",
+features:["Laptop compartment","Water resistant","Multiple pockets"]
+},
+
+{
+id:9,
+name:"Smart LED Lamp",
+price:999,
+category:"Home",
+emoji:"💡",
+stock:50,
+rating:"★★★★☆",
+description:"Adjustable LED desk lamp.",
+features:["Brightness control","USB","Multiple modes"]
+},
+
+{
+id:10,
+name:"Game Controller",
+price:2499,
+category:"Gaming",
+emoji:"🎮",
+stock:20,
+rating:"★★★★★",
+description:"Wireless controller for gaming.",
+features:["Wireless","Dual sticks","Rechargeable"]
+}
+
+];
+
+
+/* =====================================================
+   STORAGE
+===================================================== */
+
+function getProducts(){
+
+    let data=localStorage.getItem("shopnova_products");
+
+    if(!data){
+        localStorage.setItem(
+            "shopnova_products",
+            JSON.stringify(defaultProducts)
+        );
+
+        return defaultProducts;
+    }
+
+    return JSON.parse(data);
+}
+
+function getAccounts(){
+    return JSON.parse(
+        localStorage.getItem("shopnova_accounts") || "[]"
+    );
+}
+
+function getOrders(){
+    return JSON.parse(
+        localStorage.getItem("shopnova_orders") || "[]"
+    );
+}
+
+function getCart(){
+    return JSON.parse(
+        localStorage.getItem("shopnova_cart") || "[]"
+    );
+}
+
+
+/* =====================================================
+   PAGE SYSTEM
+===================================================== */
+
+function showPage(page){
+
+    document.querySelectorAll(".page").forEach(
+        p=>p.classList.remove("active")
+    );
+
+    const target=document.getElementById(page);
+
+    if(target){
+        target.classList.add("active");
+    }
+
+    if(page==="cart"){
+        renderCart();
+    }
+
+    if(page==="orders"){
+        renderOrders();
+    }
+
+    if(page==="sellerDashboard"){
+        updateSellerDashboard();
+        renderSellerProducts();
+        renderSellerOrders();
+        renderSellerAccount();
+    }
+
+    window.scrollTo(0,0);
+}
+
+
+/* =====================================================
+   PRODUCTS
+===================================================== */
+
+function renderProducts(list=getProducts()){
+
+    const grid=document.getElementById("productGrid");
+
+    grid.innerHTML="";
+
+    list.forEach(product=>{
+
+        const image=product.image
+            ? `<img src="${product.image}" alt="${product.name}">`
+            : product.emoji;
+
+        grid.innerHTML+=`
+
+        <div class="product">
+
+            <div class="product-image">
+                ${image}
+            </div>
+
+            <div class="product-info">
+
+                <h3>${product.name}</h3>
+
+                <small>${product.category}</small>
+
+                <div class="rating">
+                    ${product.rating}
+                </div>
+
+                <div class="price">
+                    ₹${product.price.toLocaleString("en-IN")}
+                </div>
+
+                <p>
+                    ${product.description}
+                </p>
+
+                <p>
+                    Stock: ${product.stock}
+                </p>
+
+                <div class="actions">
+
+                    <button class="btn secondary"
+                        onclick="viewProduct(${product.id})">
+                        View
+                    </button>
+
+                    <button class="btn primary"
+                        onclick="addToCart(${product.id})">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        `;
+    });
+}
+
+
+function searchProducts(){
+
+    const query=
+        document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    const filtered=getProducts().filter(product=>
+        product.name.toLowerCase().includes(query) ||
+        product.category.toLowerCase().includes(query)
+    );
+
+    renderProducts(filtered);
+}
+
+
+let currentProduct=null;
+
+
+function viewProduct(id){
+
+    currentProduct=
+        getProducts().find(product=>product.id===id);
+
+    if(!currentProduct)return;
+
+    document.getElementById("detailImage").innerHTML=
+        currentProduct.image
+        ? `<img src="${currentProduct.image}">`
+        : currentProduct.emoji;
+
+    document.getElementById("detailName").textContent=
+        currentProduct.name;
+
+    document.getElementById("detailRating").textContent=
+        currentProduct.rating;
+
+    document.getElementById("detailPrice").textContent=
+        "₹"+currentProduct.price.toLocaleString("en-IN");
+
+    document.getElementById("detailDescription").textContent=
+        currentProduct.description;
+
+    document.getElementById("detailFeatures").innerHTML=
+        currentProduct.features
+        .map(feature=>"• "+feature)
+        .join("<br>");
+
+    document.getElementById("detailStock").textContent=
+        currentProduct.stock;
+
+    showPage("productPage");
+}
+
+
+/* =====================================================
+   CART
+===================================================== */
+
+function addToCart(id){
+
+    const product=
+        getProducts().find(p=>p.id===id);
+
+    if(!product || product.stock<=0){
+        alert("This product is out of stock.");
+        return;
+    }
+
+    let cart=getCart();
+
+    const existing=
+        cart.find(item=>item.productId===id);
+
+    if(existing){
+        existing.quantity++;
+    }else{
+        cart.push({
+            productId:id,
+            name:product.name,
+            price:product.price,
+            quantity:1
+        });
+    }
+
+    localStorage.setItem(
+        "shopnova_cart",
+        JSON.stringify(cart)
+    );
+
+    updateCartCount();
+
+    alert("Product added to cart.");
+}
+
+
+function addCurrentToCart(){
+
+    if(currentProduct){
+        addToCart(currentProduct.id);
+    }
+}
+
+
+function buyCurrent(){
+
+    const buyer=
+        JSON.parse(
+            localStorage.getItem("shopnova_buyer") || "null"
+        );
+
+    if(!buyer){
+        alert("Please login as a buyer first.");
+        showPage("buyerLogin");
+        return;
+    }
+
+    addCurrentToCart();
+
+    showPage("cart");
+}
+
+
+function updateCartCount(){
+
+    const total=getCart().reduce(
+        (sum,item)=>sum+item.quantity,
+        0
+    );
+
+    document.getElementById("cartCount").textContent=total;
+}
+
+
+function removeFromCart(index){
+
+    let cart=getCart();
+
+    cart.splice(index,1);
+
+    localStorage.setItem(
+        "shopnova_cart",
+        JSON.stringify(cart)
+    );
+
+    updateCartCount();
+    renderCart();
+}
+
+
+function renderCart(){
+
+    const items=
+        document.getElementById("cartItems");
+
+    const totalBox=
+        document.getElementById("cartTotal");
+
+    const cart=getCart();
+
+    items.innerHTML="";
+    totalBox.innerHTML="";
+
+    if(cart.length===0){
+
+        items.innerHTML=`
+        <div class="empty">
+            <h2>Your cart is empty.</h2>
+            <br>
+            <button class="btn primary"
+                onclick="showPage('home')">
+                Continue Shopping
+            </button>
+        </div>`;
+
+        return;
+    }
+
+    let total=0;
+
+    cart.forEach((item,index)=>{
+
+        const subtotal=
+            item.price*item.quantity;
+
+        total+=subtotal;
+
+        items.innerHTML+=`
+
+        <div class="cart-item">
+
+            <div>
+                <h3>${item.name}</h3>
+                <p>
+                    ₹${item.price.toLocaleString("en-IN")}
+                </p>
+                <p>
+                    Quantity: ${item.quantity}
+                </p>
+            </div>
+
+            <strong>
+                ₹${subtotal.toLocaleString("en-IN")}
+            </strong>
+
+            <button class="btn danger"
+                onclick="removeFromCart(${index})">
+                Remove
+            </button>
+
+        </div>
+
+        `;
+    });
+
+    totalBox.innerHTML=`
+
+    <div class="cart-total">
+
+        <h2>
+            Total:
+            ₹${total.toLocaleString("en-IN")}
+        </h2>
+
+        <br>
+
+        <button class="btn primary"
+            onclick="checkout()">
+            Proceed to COD Checkout
+        </button>
+
+    </div>
+
+    `;
+}
+
+
+function checkout(){
+
+    const buyer=
+        JSON.parse(
+            localStorage.getItem("shopnova_buyer") || "null"
+        );
+
+    if(!buyer){
+        alert("Please login as a buyer.");
+        showPage("buyerLogin");
+        return;
+    }
+
+    if(getCart().length===0){
+        alert("Your cart is empty.");
+        return;
+    }
+
+    document.getElementById("customerName").value=
+        buyer.name;
+
+    showPage("checkout");
+}
+
+
+/* =====================================================
+   BUYER
+===================================================== */
+
+function createBuyer(){
+
+    const name=
+        document.getElementById("buyerName").value.trim();
+
+    const email=
+        document.getElementById("buyerEmail").value
+        .trim().toLowerCase();
+
+    const password=
+        document.getElementById("buyerPassword").value;
+
+    const password2=
+        document.getElementById("buyerPassword2").value;
+
+    if(!name || !email || !password){
+        alert("Please fill all fields.");
+        return;
+    }
+
+    if(password!==password2){
+        alert("Passwords do not match.");
+        return;
+    }
+
+    let accounts=getAccounts();
+
+    if(accounts.some(a=>a.email===email)){
+        alert("An account with this email already exists.");
+        return;
+    }
+
+    accounts.push({
+        type:"buyer",
+        name:name,
+        email:email,
+        password:password
+    });
+
+    localStorage.setItem(
+        "shopnova_accounts",
+        JSON.stringify(accounts)
+    );
+
+    alert("Buyer account created successfully.");
+
+    showPage("buyerLogin");
+}
+
+
+function buyerLogin(){
+
+    const email=
+        document.getElementById("loginBuyerEmail")
+        .value.trim().toLowerCase();
+
+    const password=
+        document.getElementById("loginBuyerPassword")
+        .value;
+
+    const account=
+        getAccounts().find(a=>
+            a.type==="buyer" &&
+            a.email===email &&
+            a.password===password
+        );
+
+    if(!account){
+        alert("Incorrect email or password.");
+        return;
+    }
+
+    localStorage.setItem(
+        "shopnova_buyer",
+        JSON.stringify(account)
+    );
+
+    localStorage.removeItem("shopnova_seller");
+
+    updateAccountButton();
+
+    alert("Login successful.");
+
+    showPage("home");
+}
+
+
+/* =====================================================
+   SELLER
+===================================================== */
+
+function createSeller(){
+
+    const name=
+        document.getElementById("sellerName")
+        .value.trim();
+
+    const email=
+        document.getElementById("sellerEmail")
+        .value.trim().toLowerCase();
+
+    const sellerNumber=
+        document.getElementById("sellerNumber")
+        .value.trim();
+
+    const password=
+        document.getElementById("sellerPassword")
+        .value;
+
+    const password2=
+        document.getElementById("sellerPassword2")
+        .value;
+
+    if(!name || !email || !sellerNumber || !password){
+        alert("Please fill all fields.");
+        return;
+    }
+
+    if(sellerNumber.length!==15){
+        alert(
+            "Seller Number / GSTIN must contain exactly 15 characters."
+        );
+        return;
+    }
+
+    if(password!==password2){
+        alert("Passwords do not match.");
+        return;
+    }
+
+    let accounts=getAccounts();
+
+    if(accounts.some(a=>a.email===email)){
+        alert("This email is already registered.");
+        return;
+    }
+
+    accounts.push({
+        type:"seller",
+        name:name,
+        email:email,
+        sellerNumber:sellerNumber,
+        password:password
+    });
+
+    localStorage.setItem(
+        "shopnova_accounts",
+        JSON.stringify(accounts)
+    );
+
+    alert("Seller account created successfully.");
+
+    showPage("sellerLogin");
+}
+
+
+function sellerLogin(){
+
+    const email=
+        document.getElementById("loginSellerEmail")
+        .value.trim().toLowerCase();
+
+    const password=
+        document.getElementById("loginSellerPassword")
+        .value;
+
+    const account=
+        getAccounts().find(a=>
+            a.type==="seller" &&
+            a.email===email &&
+            a.password===password
+        );
+
+    if(!account){
+        alert("Incorrect seller login.");
+        return;
+    }
+
+    localStorage.setItem(
+        "shopnova_seller",
+        JSON.stringify(account)
+    );
+
+    localStorage.removeItem("shopnova_buyer");
+
+    updateAccountButton();
+
+    showPage("sellerDashboard");
+}
+
+
+function sellerLogout(){
+
+    localStorage.removeItem("shopnova_seller");
+
+    updateAccountButton();
+
+    showPage("home");
+}
+
+
+function updateAccountButton(){
+
+    const button=
+        document.getElementById("accountButton");
+
+    const buyer=
+        JSON.parse(
+            localStorage.getItem("shopnova_buyer") || "null"
+        );
+
+    const seller=
+        JSON.parse(
+            localStorage.getItem("shopnova_seller") || "null"
+        );
+
+    if(seller){
+
+        button.textContent="🏪 Seller";
+
+        button.onclick=()=>{
+            showPage("sellerDashboard");
+        };
+
+    }else if(buyer){
+
+        button.textContent="🛒 "+buyer.name;
+
+        button.onclick=()=>{
+            showPage("orders");
+        };
+
+    }else{
+
+        button.textContent="Login";
+
+        button.onclick=()=>{
+            showPage("account");
+        };
+    }
+}
+
+
+/* =====================================================
+   ORDERS
+===================================================== */
+
+function generateOrderID(){
+
+    return "SN-" +
+        Date.now().toString().slice(-8) +
+        "-" +
+        Math.floor(1000+Math.random()*9000);
+}
+
+
+function placeOrder(){
+
+    const buyer=
+        JSON.parse(
+            localStorage.getItem("shopnova_buyer") || "null"
+        );
+
+    if(!buyer){
+        alert("Please login as buyer.");
+        return;
+    }
+
+    const cart=getCart();
+
+    if(cart.length===0){
+        alert("Cart is empty.");
+        return;
+    }
+
+    const name=
+        document.getElementById("customerName")
+        .value.trim();
+
+    const phone=
+        document.getElementById("customerPhone")
+        .value.trim();
+
+    const address=
+        document.getElementById("customerAddress")
+        .value.trim();
+
+    if(!name || !phone || !address){
+        alert("Please complete delivery information.");
+        return;
+    }
+
+    let products=getProducts();
+
+    let total=0;
+
+    cart.forEach(item=>{
+
+        const product=
+            products.find(p=>p.id===item.productId);
+
+        if(product){
+
+            product.stock=
+                Math.max(
+                    0,
+                    product.stock-item.quantity
+                );
+
+            total+=
+                product.price*item.quantity;
+        }
+    });
+
+    localStorage.setItem(
+        "shopnova_products",
+        JSON.stringify(products)
+    );
+
+    const order={
+        id:generateOrderID(),
+        buyerEmail:buyer.email,
+        customerName:name,
+        phone:phone,
+        address:address,
+        items:cart,
+        total:total,
+        payment:"Cash on Delivery",
+        status:"Pending",
+        date:new Date().toLocaleString("en-IN")
+    };
+
+    let orders=getOrders();
+
+    orders.push(order);
+
+    localStorage.setItem(
+        "shopnova_orders",
+        JSON.stringify(orders)
+    );
+
+    localStorage.setItem(
+        "shopnova_cart",
+        JSON.stringify([])
+    );
+
+    updateCartCount();
+
+    renderProducts();
+
+    document.getElementById(
+        "generatedOrderId"
+    ).textContent=order.id;
+
+    document.getElementById(
+        "orderModal"
+    ).classList.add("show");
+}
+
+
+function closeOrderModal(){
+
+    document.getElementById(
+        "orderModal"
+    ).classList.remove("show");
+}
+
+
+function renderOrders(){
+
+    const container=
+        document.getElementById("ordersList");
+
+    const buyer=
+        JSON.parse(
+            localStorage.getItem("shopnova_buyer") || "null"
+        );
+
+    if(!buyer){
+
+        container.innerHTML=`
+        <div class="empty">
+            <h2>Please login as a buyer.</h2>
+        </div>`;
+
+        return;
+    }
+
+    const orders=
+        getOrders()
+        .filter(order=>
+            order.buyerEmail===buyer.email
+        )
+        .reverse();
+
+    if(orders.length===0){
+
+        container.innerHTML=`
+        <div class="empty">
+            <h2>No orders yet.</h2>
+        </div>`;
+
+        return;
+    }
+
+    container.innerHTML="";
+
+    orders.forEach(order=>{
+
+        container.innerHTML+=`
+
+        <div class="order-card">
+
+            <h3>
+                Order ID:
+                <span style="color:var(--primary)">
+                    ${order.id}
+                </span>
+            </h3>
+
+            <p>Date: ${order.date}</p>
+
+            <p>
+                Payment:
+                ${order.payment}
+            </p>
+
+            <p>
+                Status:
+                <b>${order.status}</b>
+            </p>
+
+            <p>
+                Total:
+                <b>
+                    ₹${order.total.toLocaleString("en-IN")}
+                </b>
+            </p>
+
+            <br>
+
+            <h4>Products</h4>
+
+            ${order.items.map(item=>`
+                <p>
+                    ${item.name}
+                    × ${item.quantity}
+                </p>
+            `).join("")}
+
+        </div>
+
+        `;
+    });
+}
+
+
+/* =====================================================
+   SELLER DASHBOARD
+===================================================== */
+
+function sellerSection(section){
+
+    document.querySelectorAll(".seller-section")
+        .forEach(x=>x.classList.remove("active"));
+
+    document.getElementById(section)
+        .classList.add("active");
+
+    if(section==="dashboard"){
+        updateSellerDashboard();
+    }
+
+    if(section==="manageProducts"){
+        renderSellerProducts();
+    }
+
+    if(section==="sellerOrders"){
+        renderSellerOrders();
+    }
+
+    if(section==="sellerAccount"){
+        renderSellerAccount();
+    }
+}
+
+
+function updateSellerDashboard(){
+
+    const products=getProducts();
+    const orders=getOrders();
+
+    document.getElementById("totalProducts")
+        .textContent=products.length;
+
+    document.getElementById("totalOrders")
+        .textContent=orders.length;
+
+    document.getElementById("totalStock")
+        .textContent=
+        products.reduce(
+            (sum,p)=>sum+p.stock,
+            0
+        );
+
+    document.getElementById("totalSales")
+        .textContent=
+        "₹"+
+        orders.reduce(
+            (sum,o)=>sum+o.total,
+            0
+        ).toLocaleString("en-IN");
+}
+
+
+function addSellerProduct(){
+
+    const name=
+        document.getElementById("newProductName")
+        .value.trim();
+
+    const price=
+        Number(
+            document.getElementById("newProductPrice")
+            .value
+        );
+
+    const category=
+        document.getElementById("newProductCategory")
+        .value;
+
+    const image=
+        document.getElementById("newProductImage")
+        .value.trim();
+
+    const emoji=
+        document.getElementById("newProductEmoji")
+        .value.trim() || "📦";
+
+    const description=
+        document.getElementById("newProductDescription")
+        .value.trim();
+
+    const stock=
+        Number(
+            document.getElementById("newProductStock")
+            .value
+        );
+
+    if(!name || price<=0 || !description){
+        alert("Please enter valid product details.");
+        return;
+    }
+
+    let products=getProducts();
+
+    products.push({
+
+        id:Date.now(),
+
+        name:name,
+
+        price:price,
+
+        category:category,
+
+        image:image,
+
+        emoji:emoji,
+
+        description:description,
+
+        stock:Math.max(0,stock),
+
+        rating:"★★★★★",
+
+        features:[
+            "Seller listed product",
+            "Cash on Delivery available"
+        ]
+
+    });
+
+    localStorage.setItem(
+        "shopnova_products",
+        JSON.stringify(products)
+    );
+
+    alert("Product added successfully.");
+
+    document.getElementById("newProductName").value="";
+    document.getElementById("newProductPrice").value="";
+    document.getElementById("newProductImage").value="";
+    document.getElementById("newProductEmoji").value="";
+    document.getElementById("newProductDescription").value="";
+    document.getElementById("newProductStock").value="";
+
+    renderProducts();
+    updateSellerDashboard();
+    renderSellerProducts();
+}
+
+
+function renderSellerProducts(){
+
+    const container=
+        document.getElementById("sellerProducts");
+
+    const products=getProducts();
+
+    container.innerHTML=`
+
+    <table class="seller-table">
+
+        <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Action</th>
+        </tr>
+
+        ${products.map(product=>`
+
+        <tr>
+
+            <td>
+                ${product.emoji}
+                ${product.name}
+            </td>
+
+            <td>${product.category}</td>
+
+            <td>
+                ₹${product.price.toLocaleString("en-IN")}
+            </td>
+
+            <td>${product.stock}</td>
+
+            <td>
+
+                <button
+                    class="btn danger"
+                    onclick="deleteSellerProduct(${product.id})">
+                    Delete
+                </button>
+
+            </td>
+
+        </tr>
+
+        `).join("")}
+
+    </table>
+
+    `;
+}
+
+
+function deleteSellerProduct(id){
+
+    if(!confirm("Delete this product?")){
+        return;
+    }
+
+    let products=
+        getProducts()
+        .filter(product=>product.id!==id);
+
+    localStorage.setItem(
+        "shopnova_products",
+        JSON.stringify(products)
+    );
+
+    renderProducts();
+    renderSellerProducts();
+    updateSellerDashboard();
+}
+
+
+function renderSellerOrders(){
+
+    const container=
+        document.getElementById("sellerOrdersList");
+
+    const orders=
+        getOrders().slice().reverse();
+
+    if(orders.length===0){
+
+        container.innerHTML=`
+        <div class="empty">
+            <h2>No customer orders yet.</h2>
+        </div>`;
+
+        return;
+    }
+
+    container.innerHTML="";
+
+    orders.forEach(order=>{
+
+        container.innerHTML+=`
+
+        <div class="order-card">
+
+            <h3>
+                ${order.id}
+            </h3>
+
+            <p>
+                Customer:
+                ${order.customerName}
+            </p>
+
+            <p>
+                Email:
+                ${order.buyerEmail}
+            </p>
+
+            <p>
+                Phone:
+                ${order.phone}
+            </p>
+
+            <p>
+                Address:
+                ${order.address}
+            </p>
+
+            <p>
+                Total:
+                <b>
+                ₹${order.total.toLocaleString("en-IN")}
+                </b>
+            </p>
+
+            <p>
+                Payment:
+                ${order.payment}
+            </p>
+
+            <br>
+
+            <label>Status</label>
+
+            <select
+                onchange="changeOrderStatus('${order.id}',this.value)">
+
+                ${[
+                    "Pending",
+                    "Confirmed",
+                    "Shipped",
+                    "Delivered",
+                    "Cancelled"
+                ].map(status=>`
+
+                    <option
+                    ${status===order.status?"selected":""}>
+                    ${status}
+                    </option>
+
+                `).join("")}
+
+            </select>
+
+        </div>
+
+        `;
+    });
+}
+
+
+function changeOrderStatus(id,status){
+
+    let orders=getOrders();
+
+    const order=
+        orders.find(o=>o.id===id);
+
+    if(order){
+        order.status=status;
+    }
+
+    localStorage.setItem(
+        "shopnova_orders",
+        JSON.stringify(orders)
+    );
+
+    renderSellerOrders();
+}
+
+
+function renderSellerAccount(){
+
+    const seller=
+        JSON.parse(
+            localStorage.getItem("shopnova_seller") || "null"
+        );
+
+    if(!seller)return;
+
+    document.getElementById(
+        "sellerAccountData"
+    ).innerHTML=`
+
+        <p>
+            <b>Business Name:</b>
+            ${seller.name}
+        </p>
+
+        <br>
+
+        <p>
+            <b>Email:</b>
+            ${seller.email}
+        </p>
+
+        <br>
+
+        <p>
+            <b>Seller Number:</b>
+            ${seller.sellerNumber}
+        </p>
+
+    `;
+}
+
+
+/* =====================================================
+   THEMES
+===================================================== */
+
+function applyTheme(
+    primary,
+    secondary,
+    header,
+    background
+){
+
+    document.documentElement
+        .style.setProperty(
+            "--primary",
+            primary
+        );
+
+    document.documentElement
+        .style.setProperty(
+            "--secondary",
+            secondary
+        );
+
+    document.documentElement
+        .style.setProperty(
+            "--header",
+            header
+        );
+
+    document.documentElement
+        .style.setProperty(
+            "--background",
+            background
+        );
+
+    saveTheme();
+}
+
+
+function customColors(){
+
+    document.documentElement
+        .style.setProperty(
+            "--primary",
+            document.getElementById("colorPrimary").value
+        );
+
+    document.documentElement
+        .style.setProperty(
+            "--secondary",
+            document.getElementById("colorSecondary").value
+        );
+
+    document.documentElement
+        .style.setProperty(
+            "--header",
+            document.getElementById("colorHeader").value
+        );
+
+    document.documentElement
+        .style.setProperty(
+            "--background",
+            document.getElementById("colorBackground").value
+        );
+
+    document.documentElement
+        .style.setProperty(
+            "--card",
+            document.getElementById("colorCard").value
+        );
+
+    document.documentElement
+        .style.setProperty(
+            "--text",
+            document.getElementById("colorText").value
+        );
+
+    saveTheme();
+}
+
+
+function saveTheme(){
+
+    const root=
+        getComputedStyle(document.documentElement);
+
+    const theme={
+        primary:root.getPropertyValue("--primary").trim(),
+        secondary:root.getPropertyValue("--secondary").trim(),
+        header:root.getPropertyValue("--header").trim(),
+        background:root.getPropertyValue("--background").trim(),
+        card:root.getPropertyValue("--card").trim(),
+        text:root.getPropertyValue("--text").trim()
+    };
+
+    localStorage.setItem(
+        "shopnova_theme",
+        JSON.stringify(theme)
+    );
+}
+
+
+function loadTheme(){
+
+    const saved=
+        JSON.parse(
+            localStorage.getItem("shopnova_theme") || "null"
+        );
+
+    if(!saved)return;
+
+    Object.keys(saved).forEach(key=>{
+
+        document.documentElement.style
+            .setProperty(
+                "--"+key,
+                saved[key]
+            );
+    });
+
+    document.getElementById("colorPrimary").value=
+        saved.primary;
+
+    document.getElementById("colorSecondary").value=
+        saved.secondary;
+
+    document.getElementById("colorHeader").value=
+        saved.header;
+
+    document.getElementById("colorBackground").value=
+        saved.background;
+
+    document.getElementById("colorCard").value=
+        saved.card;
+
+    document.getElementById("colorText").value=
+        saved.text;
+}
+
+
+function resetTheme(){
+
+    applyTheme(
+        "#2563eb",
+        "#7c3aed",
+        "#111827",
+        "#f3f4f6"
+    );
+
+    document.documentElement.style
+        .setProperty("--card","#ffffff");
+
+    document.documentElement.style
+        .setProperty("--text","#111827");
+
+    saveTheme();
+
+    loadTheme();
+}
+
+
+/* =====================================================
+   START
+===================================================== */
+
+renderProducts();
+updateCartCount();
+updateAccountButton();
+loadTheme();
+
+</script>
+
+</body>
+</html>
